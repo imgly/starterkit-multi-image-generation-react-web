@@ -131,6 +131,7 @@ function applyFillColor(
   secondaryColor: RgbaColor
 ): void {
   const fillBlock = engine.block.getFill(block);
+  if (fillBlock == null) return;
   if (engine.block.getType(fillBlock) !== '//ly.img.ubq/fill/color') return;
 
   // Color fills always have the fill/color/value property
