@@ -29,7 +29,11 @@ export function setupUI(cesdk: CreativeEditorSDK): void {
   // setupVideoTimeline(cesdk); // Video timeline
 
   // Position the inspector panel on the right side for Creator mode
-  cesdk.ui.setPanelPosition('//ly.img.panel/inspector', 'right');
+  cesdk.panels.configure('ly.img.panel.inspector', {
+    // A function picks the slot per layout; 'compact' is a phone-sized editor
+    slot: ({ layout }) =>
+      layout === 'compact' ? 'ly.img.panels.bottom' : 'ly.img.panels.end'
+  });
 }
 
 // Re-export for selective use
