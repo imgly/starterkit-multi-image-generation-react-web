@@ -38,6 +38,7 @@ export function replaceImageByName(
   if (block == null || !engine.block.supportsFill(block)) return;
 
   const fillBlock = engine.block.getFill(block);
+  if (fillBlock == null) return;
   if (engine.block.getType(fillBlock) !== '//ly.img.ubq/fill/image') return;
 
   engine.block.setString(fillBlock, 'fill/image/imageFileURI', imageUrl);
